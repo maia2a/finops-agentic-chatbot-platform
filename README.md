@@ -258,10 +258,6 @@ API: http://localhost:8000 · Postgres: `localhost:5432`
 - [ADR 002: LangGraph](docs/adr/002-langgraph-orchestration.md)
 - [ADR 003: ChromaDB](docs/adr/003-chromadb-vector-store.md)
 
-## Apresentação
-
-Roteiro técnico: [docs/presentation.md](docs/presentation.md)
-
 ## License
 
 MIT
