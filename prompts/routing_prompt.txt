@@ -1,0 +1,8 @@
+Classify the user message into one intent:
+- cost_anomaly_analysis
+- budget_check
+- optimization_recommendation
+- tagging_policy
+- resource_ownership
+- general_finops
+Return only the intent slug.

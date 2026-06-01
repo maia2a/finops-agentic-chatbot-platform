@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gq_001",
+    "question": "Why did AWS spend increase last month?",
+    "expected_intent": "cost_anomaly_analysis",
+    "expected_tools": ["detect_cost_anomaly", "list_top_cost_services"],
+    "expected_sources": ["cost_anomaly_policy"],
+    "expected_response_type": "anomaly_explanation",
+    "expect_fallback": false
+  },
+  {
+    "id": "gq_002",
+    "question": "Which services are above budget?",
+    "expected_intent": "budget_check",
+    "expected_tools": ["get_monthly_cloud_spend", "list_top_cost_services"],
+    "expected_sources": ["budget_policy"],
+    "expected_response_type": "budget_variance",
+    "expect_fallback": false
+  },
+  {
+    "id": "gq_003",
+    "question": "Create an optimization recommendation for idle EC2 instances.",
+    "expected_intent": "optimization_recommendation",
+    "expected_tools": ["get_resource_owner"],
+    "expected_sources": ["idle_resource_policy"],
+    "expected_response_type": "recommendation_with_ticket",
+    "expect_fallback": false
+  },
+  {
+    "id": "gq_004",
+    "question": "What policy applies to untagged resources?",
+    "expected_intent": "tagging_policy",
+    "expected_tools": ["list_untagged_resources"],
+    "expected_sources": ["cloud_tagging_policy"],
+    "expected_response_type": "policy_summary",
+    "expect_fallback": false
+  },
+  {
+    "id": "gq_005",
+    "question": "Which team owns the highest cost resources?",
+    "expected_intent": "resource_ownership",
+    "expected_tools": [],
+    "expected_sources": [],
+    "expected_response_type": "team_attribution",
+    "expect_fallback": false
+  }
+]

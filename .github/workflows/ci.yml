@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      ENVIRONMENT: test
+      LLM_PROVIDER: mock
+      DATABASE_URL: sqlite:///./test_ci.db
+      CHROMA_PERSIST_DIR: ./chroma_ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check src tests
+
+      - name: Pytest
+        run: pytest -v
+
+      - name: Build Docker image
+        run: docker build -t finops-agentic-chatbot-platform:ci .
